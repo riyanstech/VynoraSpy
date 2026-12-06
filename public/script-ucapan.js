@@ -26,7 +26,7 @@ async function kirimUcapan() {
   if (!token) { setStatus('Link tidak valid.', 'err'); return; }
 
   btn.disabled = true;
-  setStatus('Mengirim...', 'pending');
+
 
   try {
     const r = await fetch('/api/relay', {
