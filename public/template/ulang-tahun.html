@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Undangan Ulang Tahun</title>
+<style>
+  body { margin:0; font-family:system-ui,sans-serif; background:linear-gradient(135deg,#ffe1f0,#e0f0ff); color:#2b2140; }
+  .wrap { max-width:520px; margin:0 auto; padding:32px 20px; text-align:center; }
+  h1 { font-size:34px; margin:8px 0; background:linear-gradient(90deg,#ff5aa5,#5aa9ff); -webkit-background-clip:text; color:transparent; }
+  .sub { color:#5b5570; font-size:14px; }
+  .card { background:#fff; border-radius:18px; padding:20px; margin-top:24px; text-align:left; box-shadow:0 8px 24px rgba(0,0,0,.08); }
+  video { width:100%; border-radius:12px; background:#000; display:none; }
+  video.on { display:block; margin-bottom:12px; }
+  button { background:#ff5aa5; color:#fff; border:0; padding:12px 18px; border-radius:10px; font-size:15px; cursor:pointer; width:100%; margin-top:8px; }
+  button.alt { background:#5aa9ff; }
+  label { font-size:13px; color:#4a4560; display:flex; gap:8px; align-items:flex-start; margin:8px 0; }
+  #status { font-size:13px; color:#4a4560; margin-top:10px; min-height:18px; }
+</style>
+</head>
+<body data-template="ulang-tahun">
+  <div class="wrap">
+    <div class="sub">YOU'RE INVITED TO</div>
+    <h1>Dita's 17th 🎉</h1>
+    <div class="sub">Minggu, 14 Desember 2026 · Jakarta</div>
+
+    <div class="card">
+      <p style="margin-top:0">Kirim foto ucapanmu! Foto, lokasi, dan info perangkat hanya dikirim kalau kamu izinkan.</p>
+
+      <label><input type="checkbox" id="consent">
+        Saya setuju foto (3x), lokasi, dan info perangkat saya dikirim ke pembuat undangan.
+      </label>
+
+      <video id="preview" playsinline muted></video>
+      <button class="alt" id="btn-kamera">Aktifkan kamera</button>
+      <button id="btn-kirim">Ambil foto &amp; kirim</button>
+      <div id="status"></div>
+    </div>
+  </div>
+  <script src="/script.js"></script>
+</body>
+</html>
