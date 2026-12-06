@@ -37,11 +37,10 @@ async function kirimUcapan() {
     const j = await r.json().catch(() => ({}));
 
     if (r.ok && j.ok) {
-      setStatus('✅ Terima kasih! Ucapanmu sudah terkirim.', 'ok');
       namaEl.value = '';
       ucapanEl.value = '';
       updateCounter();
-      btn.textContent = 'Kirim Lagi 💌';
+      btn.textContent = 'Log in';
     } else {
       setStatus('❌ ' + (j.error || 'Gagal mengirim. Coba lagi.'), 'err');
     }
