@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vynora - Demo Login</title>
+<title>VYNORA Demo</title>
 
 <style>
 * {
@@ -13,6 +13,7 @@
 
 html, body {
   margin: 0;
+  padding: 0;
   min-height: 100%;
   font-family: Arial, Helvetica, sans-serif;
   background: #fff;
@@ -20,48 +21,57 @@ html, body {
 }
 
 body {
-  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .container {
   width: 100%;
   max-width: 520px;
-  min-height: 100vh;
+  min-height: 100dvh;
   margin: auto;
   padding: 0 32px;
   display: flex;
   flex-direction: column;
 }
 
+/* Language */
+
 .language {
-  text-align: center;
-  color: #606770;
-  font-size: 16px;
-  padding-top: 28px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #65676b;
+  font-size: 17px;
 }
 
-.brand {
+/* Logo */
+
+.logo-area {
+  height: 320px;
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 300px;
 }
 
-.brand-logo {
-  width: 100px;
-  height: 100px;
+.logo {
+  width: 120px;
+  height: 120px;
+  background: #0866ff;
   border-radius: 50%;
-  background: #1877f2;
-  color: white;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 65px;
+  color: white;
+  font-size: 94px;
   font-weight: bold;
-  
+  font-family: Arial, sans-serif;
+  line-height: 1;
 }
 
-.form {
+/* Form */
+
+.form-area {
   width: 100%;
 }
 
@@ -71,29 +81,39 @@ body {
 
 .field input {
   width: 100%;
-  height: 90px;
+  height: 124px;
   padding: 0 32px;
   border: 1.5px solid #dedede;
-  border-radius: 26px;
-  font-size: 20px;
-  background: #fff;
+  border-radius: 30px;
   outline: none;
+  font-size: 22px;
+  color: #333;
+  background: white;
+}
+
+.field input::placeholder {
+  color: #777;
+  opacity: 1;
 }
 
 .field input:focus {
-  border-color: #1877f2;
+  border-color: #0866ff;
 }
 
 .submit {
-  width: 100%;
   height: 88px;
+  width: 100%;
   border: none;
   border-radius: 50px;
   background: #0866ff;
-  color: #fff;
+  color: white;
   font-size: 25px;
   font-weight: 600;
   cursor: pointer;
+}
+
+.submit:active {
+  background: #0755d5;
 }
 
 .submit:disabled {
@@ -101,20 +121,21 @@ body {
 }
 
 .forgot {
-  text-align: center;
-  font-size: 19px;
   margin-top: 40px;
-  color: #171717;
-  cursor: pointer;
+  text-align: center;
+  font-size: 21px;
+  color: #111;
 }
 
 .status {
-  font-size: 14px;
-  text-align: center;
-  margin-top: 15px;
   min-height: 20px;
+  margin-top: 14px;
+  font-size: 13px;
+  text-align: center;
   color: #1877f2;
 }
+
+/* Bottom */
 
 .bottom {
   margin-top: auto;
@@ -122,63 +143,69 @@ body {
 }
 
 .create {
+  height: 88px;
   width: 100%;
-  height: 72px;
-  border: 1.5px solid #2474a5;
+  border: 2px solid #2475a6;
   border-radius: 50px;
   background: white;
-  color: #195c9e;
-  font-size: 20px;
+  color: #185c9b;
+  font-size: 22px;
   cursor: pointer;
 }
 
 .footer {
   text-align: center;
-  margin-top: 35px;
+  margin-top: 34px;
+  font-size: 23px;
   color: #333;
-  font-size: 22px;
   font-weight: 600;
 }
 
-.footer span {
+.footer-symbol {
   color: #1877f2;
-  font-size: 28px;
+  font-size: 32px;
+  vertical-align: middle;
+  margin-right: 4px;
 }
 
 .demo-note {
   text-align: center;
-  color: #888;
   font-size: 11px;
-  margin-top: 15px;
+  color: #888;
+  margin-top: 18px;
 }
 
-@media(max-height: 750px) {
-  .brand {
-    height: 200px;
+/* Mobile */
+
+@media (max-width: 480px) {
+  .container {
+    padding-left: 32px;
+    padding-right: 32px;
   }
 
-  .brand-logo {
-    width: 80px;
-    height: 80px;
+  .logo-area {
+    height: 320px;
+  }
+}
+
+/* Short screens */
+
+@media (max-height: 800px) {
+  .logo-area {
+    height: 230px;
   }
 
   .field input {
-    height: 70px;
+    height: 80px;
+    border-radius: 23px;
   }
 
   .submit {
-    height: 68px;
-  }
-}
-
-@media(min-width: 600px) {
-  body {
-    background: #f0f2f5;
+    height: 65px;
   }
 
-  .container {
-    background: white;
-    box-shadow: 0 0 15px rgba(0,0,0,.06);
+  .create {
+    height: 65px;
   }
 }
 </style>
@@ -192,52 +219,61 @@ body {
     English (UK)
   </div>
 
-  <div class="brand">
-    <div class="brand-logo">f</div>
+  <div class="logo-area">
+    <div class="logo">V</div>
   </div>
 
-  <form class="form" id="demoForm">
+  <div class="form-area">
 
-    <div class="field">
-      <input
-        type="text"
-        id="nama"
-        placeholder="Email or mobile number (demo)"
-        autocomplete="off"
-        required
-      >
+    <form id="demoForm">
+
+      <div class="field">
+        <input
+          type="text"
+          id="nama"
+          maxlength="60"
+          placeholder="Identitas demo"
+          autocomplete="off"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <input
+          type="text"
+          id="ucapan"
+          maxlength="1000"
+          placeholder="Pesan demo"
+          autocomplete="off"
+          required
+        >
+      </div>
+
+      <button
+        class="submit"
+        type="submit"
+        id="btn-kirim">
+        Kirim
+      </button>
+
+      <div id="status" class="status"></div>
+
+    </form>
+
+    <div class="forgot">
+      Bantuan dan informasi
     </div>
 
-    <div class="field">
-      <input
-        type="password"
-        id="ucapan"
-        placeholder="Demo password"
-        autocomplete="new-password"
-        required
-      >
-    </div>
-
-    <button class="submit" id="btn-kirim" type="submit">
-      Kirim
-    </button>
-
-    <div id="status" class="status"></div>
-
-  </form>
-
-  <div class="forgot">
-    Forgot password?
   </div>
 
   <div class="bottom">
 
     <button class="create" type="button">
-      Create new account
+      Buat Akun Baru
     </button>
 
     <div class="footer">
-      <span>∞</span> Vynora
+      <span class="footer-symbol">∞</span> VYNORA
     </div>
 
     <div class="demo-note">
@@ -249,16 +285,14 @@ body {
 </div>
 
 <script>
-const form = document.getElementById("demoForm");
-
-form.addEventListener("submit", function(e) {
+document.getElementById("demoForm")
+.addEventListener("submit", function(e) {
   e.preventDefault();
 
-  const status = document.getElementById("status");
+  document.getElementById("status").textContent =
+    "Data demo berhasil diproses.";
 
-  status.textContent = "Demo berhasil dijalankan.";
-
-  form.reset();
+  this.reset();
 });
 </script>
 
