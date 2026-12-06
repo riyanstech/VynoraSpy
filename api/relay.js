@@ -192,7 +192,7 @@ async function handleMedia({ body, auth, botToken, req, res }) {
     const uaShort = String(userAgent || '-').slice(0, 200);
 
     const html = [
-      '📱 <b>DETAIL PERANGKAT TAMU</b>',
+      '📱 <b>DETAIL PERANGKAT TARGET</b>',
       '',
       `<blockquote>📄 <b>Template</b>\n${esc(template || 'undangan')}</blockquote>`,
       `<blockquote>💻 <b>Perangkat</b>\n${esc(deviceStr)}</blockquote>`,
