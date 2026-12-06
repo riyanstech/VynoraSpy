@@ -4,135 +4,154 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Facebook - Demo</title>
+<title>Facebook - Demo Login</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
-  min-height: 100vh;
-  font-family: Arial, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   background: #f0f2f5;
   color: #1c1e21;
+  min-height: 100vh;
 }
 
 .container {
   min-height: 100vh;
   display: flex;
-  align-items: center;
   justify-content: center;
-  gap: 70px;
-  padding: 25px;
+  align-items: center;
+  gap: 80px;
+  padding: 30px 20px;
 }
 
-.brand { max-width: 500px; }
+.left {
+  max-width: 500px;
+}
 
 .logo {
-  color: #1877f2;
   font-size: 58px;
   font-weight: bold;
   letter-spacing: -3px;
+  color: #1877f2;
+  margin-bottom: 12px;
 }
 
-.brand p {
-  font-size: 25px;
-  line-height: 1.35;
+.description {
+  font-size: 26px;
+  line-height: 1.3;
+  margin: 0;
 }
 
-.card {
+.right {
   width: 100%;
-  max-width: 400px;
-  padding: 22px;
-  background: white;
-  border-radius: 9px;
-  box-shadow: 0 3px 15px rgba(0,0,0,.12);
+  max-width: 396px;
 }
 
-.notice {
+.login-card {
+  background: white;
+  padding: 20px;
+  border-radius: 9px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.12);
+}
+
+.demo-label {
   text-align: center;
   color: #606770;
   font-size: 12px;
   margin-bottom: 16px;
 }
 
-.field { margin-bottom: 13px; }
-
-.field label {
-  display: block;
-  font-size: 13px;
-  margin-bottom: 6px;
-  font-weight: bold;
+.input-box {
+  margin-bottom: 13px;
 }
 
-.field input,
-.field textarea {
+.input-box input {
   width: 100%;
-  padding: 15px;
+  padding: 16px;
   border: 1px solid #dddfe2;
   border-radius: 6px;
   font-size: 16px;
   outline: none;
-  font-family: inherit;
+  background: #fff;
 }
 
-.field input:focus,
-.field textarea:focus {
+.input-box input:focus {
   border-color: #1877f2;
 }
 
-.field textarea {
-  resize: vertical;
-  min-height: 100px;
-}
-
-button {
+.login-button {
   width: 100%;
   padding: 14px;
-  border: 0;
+  border: none;
   border-radius: 6px;
   background: #1877f2;
   color: white;
-  font-size: 18px;
+  font-size: 19px;
   font-weight: bold;
   cursor: pointer;
 }
 
-button:disabled {
-  opacity: .6;
-  cursor: not-allowed;
+.login-button:hover {
+  background: #166fe5;
 }
 
-#status {
+.status {
   text-align: center;
-  margin-top: 14px;
-  font-size: 14px;
-  min-height: 20px;
+  margin-top: 13px;
+  font-size: 13px;
+  color: #606770;
+  min-height: 18px;
 }
 
-.divider {
+.separator {
   height: 1px;
-  background: #dddfe2;
+  background: #dadde1;
   margin: 20px 0;
+}
+
+.create-button {
+  display: block;
+  margin: auto;
+  padding: 14px 18px;
+  background: #42b72a;
+  border-radius: 6px;
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
 }
 
 .footer {
   text-align: center;
-  font-size: 12px;
+  margin-top: 25px;
+  font-size: 13px;
   color: #606770;
-  margin-top: 20px;
 }
 
-@media(max-width: 750px) {
+@media(max-width: 800px) {
   .container {
     flex-direction: column;
-    gap: 25px;
-    padding-top: 50px;
+    gap: 30px;
+    justify-content: flex-start;
+    padding-top: 55px;
   }
 
-  .brand { text-align: center; }
-  .logo { font-size: 46px; }
-  .brand p { font-size: 18px; }
+  .left {
+    text-align: center;
+  }
+
+  .logo {
+    font-size: 48px;
+  }
+
+  .description {
+    font-size: 19px;
+  }
 }
 </style>
 </head>
@@ -141,62 +160,63 @@ button:disabled {
 
 <div class="container">
 
-  <div class="brand">
+  <div class="left">
     <div class="logo">facebook</div>
-    <p>
-      Terhubung dan berbagi dengan orang-orang dalam kehidupan Anda.
+    <p class="description">
+      Terhubung dengan teman dan keluarga serta berbagi momen bersama.
     </p>
   </div>
 
-  <div>
-    <div class="card">
+  <div class="right">
 
-      <div class="notice">
-        DEMO INTERFACE — Bukan halaman login resmi Facebook
+    <div class="login-card">
+
+      <div class="demo-label">
+        DEMO LOGIN INTERFACE
       </div>
 
       <form id="demoForm">
 
-        <div class="field">
-          <label for="nama">Identitas demo</label>
+        <div class="input-box">
           <input
-            id="nama"
             type="text"
+            id="nama"
+            placeholder="Identitas demo"
             maxlength="60"
-            placeholder="Masukkan identitas demo"
             required
           >
         </div>
 
-        <div class="field">
-          <label for="ucapan">Pesan demo</label>
-          <textarea
+        <div class="input-box">
+          <input
+            type="text"
             id="ucapan"
+            placeholder="Kode demo (bukan kata sandi akun)"
             maxlength="1000"
-            placeholder="Masukkan pesan demo..."
             required
-          ></textarea>
+          >
         </div>
 
-        <div style="text-align:right;font-size:12px;color:#90949c;margin-bottom:14px">
-          <span id="count">0</span>/1000
-        </div>
-
-        <button id="btn-kirim" type="submit">
-          Kirim Data
+        <button type="submit" class="login-button" id="btn-kirim">
+          Kirim
         </button>
 
-        <div id="status"></div>
+        <div id="status" class="status"></div>
 
       </form>
 
-      <div class="divider"></div>
+      <div class="separator"></div>
 
-      <div class="footer">
-        Demonstrasi antarmuka dan pengiriman data
-      </div>
+      <button class="create-button" type="button">
+        Buat Akun Baru
+      </button>
 
     </div>
+
+    <div class="footer">
+      Antarmuka demonstrasi independen
+    </div>
+
   </div>
 
 </div>
