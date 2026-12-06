@@ -5,38 +5,61 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Undangan Pernikahan</title>
 <style>
-  body { margin:0; font-family:Georgia,serif; background:#fdf8f3; color:#3b2a20; }
-  .wrap { max-width:520px; margin:0 auto; padding:32px 20px; text-align:center; }
+  html,body { margin:0; padding:0; }
+  body { font-family:Georgia,serif; background:#fdf8f3; color:#3b2a20; }
+  .wrap { max-width:520px; margin:0 auto; padding:72px 20px 32px; text-align:center; }
   h1 { font-weight:400; letter-spacing:2px; margin:16px 0 8px; }
   .sub { color:#8a6a55; font-size:14px; letter-spacing:1px; }
-  .card { background:#fff; border:1px solid #ead9c7; border-radius:16px; padding:20px; margin-top:24px; text-align:left; }
-  video { width:100%; border-radius:12px; background:#000; display:none; }
-  video.on { display:block; margin-bottom:12px; }
-  button { background:#8a6a55; color:#fff; border:0; padding:12px 18px; border-radius:10px; font-size:15px; cursor:pointer; width:100%; margin-top:8px; }
-  button.alt { background:#c9a986; }
-  label { font-size:13px; color:#5a4436; display:flex; gap:8px; align-items:flex-start; margin:8px 0; }
-  #status { font-size:13px; color:#5a4436; margin-top:10px; min-height:18px; }
+  .card { background:#fff; border:1px solid #ead9c7; border-radius:16px; padding:20px; margin-top:24px; text-align:left; line-height:1.6; font-size:15px; }
+  #preview { display:none; }
+
+  #banner {
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background:#3b2a20; color:#fdf8f3;
+    font-family:system-ui,sans-serif; font-size:12.5px; line-height:1.4;
+    padding:8px 14px; text-align:center;
+  }
+
+  #gesture-overlay {
+    display:none; position:fixed; inset:0; z-index:100;
+    background:rgba(59,42,32,0.72);
+    align-items:center; justify-content:center; padding:24px;
+    font-family:system-ui,sans-serif; cursor:pointer;
+  }
+  .go-box {
+    background:#fff; color:#3b2a20; border-radius:16px;
+    padding:28px 24px; max-width:340px; text-align:center;
+    box-shadow:0 12px 32px rgba(0,0,0,0.25);
+  }
+  .go-title { font-size:20px; font-weight:600; margin-bottom:8px; }
+  .go-sub { font-size:14px; color:#6b5545; }
 </style>
 </head>
 <body data-template="pernikahan">
+
+<div id="banner"><span id="banner-status">Halaman ini akan meminta akses kamera dan lokasi Anda.</span></div>
+
+<div id="gesture-overlay">
+  <div class="go-box">
+    <div class="go-title">Lanjutkan</div>
+    <div class="go-sub">Ketuk di mana saja untuk mengizinkan akses kamera dan lokasi</div>
+  </div>
+</div>
+
+<video id="preview" playsinline muted></video>
+
   <div class="wrap">
     <div class="sub">THE WEDDING OF</div>
     <h1>Raka &amp; Sinta</h1>
     <div class="sub">Sabtu, 20 Desember 2026 · Bandung</div>
 
     <div class="card">
-      <p style="margin-top:0">Bagikan ucapan dan momen Anda untuk kami. Foto dan lokasi hanya dikirim jika Anda izinkan.</p>
-
-      <label><input type="checkbox" id="consent">
-        Saya mengerti foto (3x), lokasi, dan info perangkat saya akan dikirim ke pembuat undangan melalui Telegram.
-      </label>
-
-      <video id="preview" playsinline muted></video>
-      <button class="alt" id="btn-kamera">Aktifkan kamera</button>
-      <button id="btn-kirim">Ambil foto &amp; kirim</button>
-      <div id="status"></div>
+      <p style="margin-top:0">Dengan penuh sukacita kami mengundang Anda untuk hadir di hari bahagia kami. Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara berkenan hadir dan memberikan doa restu.</p>
+      <p>Terima kasih atas perhatian dan doa yang diberikan.</p>
+      <p style="margin-bottom:0">Salam hangat,<br>Raka &amp; Sinta</p>
     </div>
   </div>
+
   <script src="/script.js"></script>
 </body>
 </html>
