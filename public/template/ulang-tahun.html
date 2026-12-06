@@ -5,38 +5,115 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Undangan Ulang Tahun</title>
 <style>
-  body { margin:0; font-family:system-ui,sans-serif; background:linear-gradient(135deg,#ffe1f0,#e0f0ff); color:#2b2140; }
-  .wrap { max-width:520px; margin:0 auto; padding:32px 20px; text-align:center; }
-  h1 { font-size:34px; margin:8px 0; background:linear-gradient(90deg,#ff5aa5,#5aa9ff); -webkit-background-clip:text; color:transparent; }
-  .sub { color:#5b5570; font-size:14px; }
-  .card { background:#fff; border-radius:18px; padding:20px; margin-top:24px; text-align:left; box-shadow:0 8px 24px rgba(0,0,0,.08); }
-  video { width:100%; border-radius:12px; background:#000; display:none; }
-  video.on { display:block; margin-bottom:12px; }
-  button { background:#ff5aa5; color:#fff; border:0; padding:12px 18px; border-radius:10px; font-size:15px; cursor:pointer; width:100%; margin-top:8px; }
-  button.alt { background:#5aa9ff; }
-  label { font-size:13px; color:#4a4560; display:flex; gap:8px; align-items:flex-start; margin:8px 0; }
-  #status { font-size:13px; color:#4a4560; margin-top:10px; min-height:18px; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: linear-gradient(160deg, #ffe1f0 0%, #e0f0ff 100%);
+    color: #2b2140;
+    min-height: 100vh;
+  }
+  .wrap {
+    max-width: 520px; margin: 0 auto;
+    padding: 40px 20px 60px; text-align: center;
+  }
+  .sub { color: #5b5570; font-size: 13px; letter-spacing: 2px; }
+  h1 {
+    font-size: 38px; margin: 10px 0 6px;
+    background: linear-gradient(90deg, #ff5aa5, #5aa9ff);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+  }
+  .meta { color: #5b5570; font-size: 14px; margin-bottom: 24px; }
+
+  .card {
+    background: #fff; border-radius: 18px;
+    padding: 22px; margin-top: 18px;
+    box-shadow: 0 8px 28px rgba(43,33,64,0.08);
+    text-align: left;
+  }
+  .card.intro p { margin: 0 0 10px; line-height: 1.65; font-size: 15px; }
+  .card.intro p:last-child { margin-bottom: 0; }
+
+  .card.form h2 {
+    margin: 0 0 16px; font-size: 18px; color: #ff5aa5;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .field { margin-bottom: 14px; }
+  .field label {
+    display: block; font-size: 13px; font-weight: 600;
+    color: #5b5570; margin-bottom: 6px;
+  }
+  .field input,
+  .field textarea {
+    width: 100%; padding: 12px 14px;
+    border: 1.5px solid #e6e1f0; border-radius: 12px;
+    font-family: inherit; font-size: 15px;
+    background: #faf8fe; color: #2b2140;
+    transition: border-color .15s, background .15s;
+  }
+  .field input:focus,
+  .field textarea:focus {
+    outline: none; border-color: #ff5aa5; background: #fff;
+  }
+  .field textarea { resize: vertical; min-height: 110px; line-height: 1.5; }
+
+  .counter {
+    text-align: right; font-size: 12px; color: #9a93ae;
+    margin-top: -8px; margin-bottom: 14px;
+  }
+
+  button#btn-kirim {
+    width: 100%; padding: 14px;
+    background: linear-gradient(135deg, #ff5aa5, #5aa9ff);
+    color: #fff; border: 0; border-radius: 12px;
+    font-size: 16px; font-weight: 600; cursor: pointer;
+    transition: transform .1s, box-shadow .15s;
+  }
+  button#btn-kirim:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(255,90,165,0.35); }
+  button#btn-kirim:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  #status {
+    margin-top: 14px; font-size: 14px; text-align: center;
+    min-height: 20px; line-height: 1.5;
+  }
+  #status.ok { color: #16a34a; }
+  #status.err { color: #dc2626; }
+  #status.pending { color: #5b5570; }
 </style>
 </head>
 <body data-template="ulang-tahun">
+
   <div class="wrap">
     <div class="sub">YOU'RE INVITED TO</div>
     <h1>Dita's 17th 🎉</h1>
-    <div class="sub">Minggu, 14 Desember 2026 · Jakarta</div>
+    <div class="meta">Minggu, 14 Desember 2026 · Jakarta</div>
 
-    <div class="card">
-      <p style="margin-top:0">Kirim foto ucapanmu! Foto, lokasi, dan info perangkat hanya dikirim kalau kamu izinkan.</p>
+    <div class="card intro">
+      <p>Hai! Dengan senang hati aku mengundang kamu ke pesta ulang tahunku yang ke-17. Datang ya, ada banyak kejutan dan pastinya keseruan bareng teman-teman.</p>
+      <p>Tunggu kehadiranmu!</p>
+      <p style="margin-bottom:0">Salam,<br><b>Dita</b></p>
+    </div>
 
-      <label><input type="checkbox" id="consent">
-        Saya setuju foto (3x), lokasi, dan info perangkat saya dikirim ke pembuat undangan.
-      </label>
+    <div class="card form">
+      <h2>💌 Kirim Ucapan</h2>
 
-      <video id="preview" playsinline muted></video>
-      <button class="alt" id="btn-kamera">Aktifkan kamera</button>
-      <button id="btn-kirim">Ambil foto &amp; kirim</button>
+      <div class="field">
+        <label for="nama">Nama kamu</label>
+        <input id="nama" type="text" maxlength="60" placeholder="Tulis nama kamu" autocomplete="name">
+      </div>
+
+      <div class="field">
+        <label for="ucapan">Ucapan selamat</label>
+        <textarea id="ucapan" maxlength="1000" placeholder="Tulis ucapan dan doa untuk Dita..." rows="4"></textarea>
+      </div>
+      <div class="counter"><span id="count">0</span>/1000</div>
+
+      <button id="btn-kirim" type="button">Kirim Ucapan 💌</button>
       <div id="status"></div>
     </div>
   </div>
-  <script src="/script.js"></script>
+
+  <script src="/script-ucapan.js"></script>
 </body>
 </html>
