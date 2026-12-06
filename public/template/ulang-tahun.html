@@ -2,156 +2,247 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Demo Login</title>
+
 <style>
-* {
-  box-sizing: border-box;
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   background: #f0f2f5;
   color: #1c1e21;
-}
-
-.container {
   min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 25px;
 }
 
-.content {
-  width: 100%;
-  max-width: 400px;
+.wrap {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 70px 20px 60px;
   text-align: center;
 }
 
-.logo {
+.sub {
+  color: #606770;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+h1 {
+  font-size: 45px;
+  margin: 10px 0 6px;
   color: #1877f2;
-  font-size: 48px;
-  font-weight: bold;
-  margin-bottom: 12px;
+  font-weight: 750;
 }
 
-.subtitle {
-  font-size: 17px;
-  margin-bottom: 25px;
+.meta {
+  color: #606770;
+  font-size: 14px;
+  margin-bottom: 24px;
 }
 
-.login-card {
-  background: white;
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: 0 2px 12px rgba(0,0,0,.12);
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 22px;
+  margin-top: 18px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  text-align: left;
 }
 
-input {
+.card.intro p {
+  margin: 0 0 10px;
+  line-height: 1.65;
+  font-size: 15px;
+}
+
+.card.intro p:last-child {
+  margin-bottom: 0;
+}
+
+.card.form h2 {
+  margin: 0 0 16px;
+  font-size: 18px;
+  color: #1877f2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #606770;
+  margin-bottom: 6px;
+}
+
+.field input {
   width: 100%;
-  padding: 15px;
-  margin-bottom: 13px;
-  border: 1px solid #dddfe2;
-  border-radius: 7px;
-  font-size: 16px;
-  outline: none;
+  padding: 14px;
+  border: 1.5px solid #dddfe2;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  background: #fff;
+  color: #1c1e21;
+  transition: border-color .15s;
 }
 
-input:focus {
+.field input:focus {
+  outline: none;
   border-color: #1877f2;
 }
 
-button {
+button#btn-kirim {
   width: 100%;
   padding: 14px;
   background: #1877f2;
-  border: none;
-  border-radius: 7px;
-  color: white;
-  font-size: 18px;
-  font-weight: bold;
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: 600;
   cursor: pointer;
+  transition: transform .1s, background .15s;
 }
 
-button:hover {
+button#btn-kirim:hover:not(:disabled) {
   background: #166fe5;
+  transform: translateY(-1px);
 }
 
-.demo-note {
-  margin-top: 18px;
-  font-size: 12px;
-  color: #65676b;
+button#btn-kirim:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#status {
+  margin-top: 14px;
+  font-size: 14px;
+  text-align: center;
+  min-height: 20px;
   line-height: 1.5;
 }
 
+#status.ok { color: #16a34a; }
+#status.err { color: #dc2626; }
+#status.pending { color: #606770; }
+
 .footer {
-  margin-top: 35px;
+  margin-top: 25px;
   font-size: 12px;
-  color: #737373;
+  color: #777;
+  text-align: center;
 }
 </style>
 </head>
 
-<body>
+<body data-template="demo-login">
 
-<div class="container">
-  <div class="content">
+<div class="wrap">
 
-    <div class="logo">facebook</div>
+  <div class="sub">SELAMAT DATANG DI</div>
 
-    <div class="subtitle">
-      Demo tampilan login bergaya Facebook
-    </div>
+  <h1>facebook</h1>
 
-    <div class="login-card">
+  <div class="meta">
+    Demo tampilan halaman login
+  </div>
 
-      <form id="demoForm">
+  <div class="card intro">
+    <p>
+      Selamat datang! Ini merupakan halaman simulasi
+      login untuk keperluan demonstrasi desain.
+    </p>
+    <p>
+      Silakan gunakan data contoh, bukan kredensial akun asli.
+    </p>
+  </div>
 
+  <div class="card form">
+
+    <h2>🔐 Login Demo</h2>
+
+    <form id="loginForm">
+
+      <div class="field">
+        <label for="nama">Email atau nomor telepon</label>
         <input
+          id="nama"
+          name="email"
           type="text"
-          placeholder="Email atau nomor telepon (demo)"
+          maxlength="100"
+          placeholder="Masukkan email atau nomor"
           autocomplete="off"
           required
         >
-
-        <input
-          type="password"
-          placeholder="Password demo"
-          autocomplete="off"
-          required
-        >
-
-        <button type="submit">
-          Login Demo
-        </button>
-
-      </form>
-
-      <div class="demo-note">
-        Ini hanya simulasi desain. Jangan masukkan
-        password Facebook asli. Data tidak dikirim
-        atau disimpan.
       </div>
 
-      <div id="status" style="margin-top:15px;color:#1877f2"></div>
+      <div class="field">
+        <label for="ucapan">Password demo</label>
+        <input
+          id="ucapan"
+          name="password"
+          type="password"
+          maxlength="100"
+          placeholder="Masukkan password contoh"
+          autocomplete="new-password"
+          required
+        >
+      </div>
 
-    </div>
+      <button id="btn-kirim" type="submit">
+        Login Demo
+      </button>
 
-    <div class="footer">
-      Demo UI · Tidak terafiliasi dengan Facebook
-    </div>
+    </form>
+
+    <div id="status"></div>
 
   </div>
+
+  <div class="footer">
+    Demo UI · Tidak terafiliasi dengan Facebook
+  </div>
+
 </div>
 
 <script>
-document.getElementById("demoForm").addEventListener("submit", function(e) {
-  e.preventDefault();
-  document.getElementById("status").textContent =
-    "Ini hanya halaman simulasi login.";
+const form = document.getElementById("loginForm");
+const tombol = document.getElementById("btn-kirim");
+const status = document.getElementById("status");
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  tombol.disabled = true;
+  tombol.textContent = "Memproses...";
+
+  status.className = "pending";
+  status.textContent = "Menjalankan simulasi login...";
+
+  setTimeout(function() {
+    status.className = "ok";
+    status.textContent =
+      "Simulasi berhasil dijalankan. Tidak ada data yang dikirim atau disimpan.";
+
+    form.reset();
+
+    tombol.disabled = false;
+    tombol.textContent = "Login Demo";
+
+  }, 1000);
 });
 </script>
 
