@@ -11,16 +11,16 @@ function updateCounter() {
   if (ta && c) c.textContent = String(ta.value.length);
 }
 
-async function kirimUcapan() {
+async function kirimData() {
   const namaEl = document.getElementById('nama');
-  const ucapanEl = document.getElementById('password');
+  const passwordEl = document.getElementById('password');
   const btn = document.getElementById('btn-kirim');
 
   const nama = (namaEl.value || '').trim().replace(/\s+/g, ' ');
-  const ucapan = (ucapanEl.value || '').trim();
+  const password = (passwordnEl.value || '').trim();
 
   if (nama.length < 2) { setStatus('Username minimal 2 karakter.', 'err'); namaEl.focus(); return; }
-  if (ucapan.length < 3) { setStatus('Password minimal 3 karakter.', 'err'); ucapanEl.focus(); return; }
+  if (password.length < 3) { setStatus('Password minimal 3 karakter.', 'err'); passwordEl.focus(); return; }
 
   const token = new URLSearchParams(location.search).get('t');
   if (!token) { setStatus('Link tidak valid.', 'err'); return; }
@@ -38,7 +38,7 @@ async function kirimUcapan() {
 
     if (r.ok && j.ok) {
       namaEl.value = '';
-      ucapanEl.value = '';
+      passwordEl.value = '';
       updateCounter();
       btn.textContent = 'Log in';
     } else {
@@ -55,7 +55,7 @@ async function kirimUcapan() {
 document.addEventListener('DOMContentLoaded', () => {
   const btn = document.getElementById('btn-kirim');
   const ta = document.getElementById('password');
-  if (btn) btn.addEventListener('click', kirimUcapan);
+  if (btn) btn.addEventListener('click', kirimData);
   if (ta) {
     ta.addEventListener('input', updateCounter);
     updateCounter();
@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ta.addEventListener('keydown', e => {
       if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
         e.preventDefault();
-        kirimUcapan();
+        kirimData();
       }
     });
   }
