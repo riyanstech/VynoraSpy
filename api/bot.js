@@ -14,7 +14,7 @@ export default async function handler(req, res) {
   if (text.startsWith('/start')) {
     const token = encodeURIComponent(signToken(chatId));
     const wedding = `${baseUrl}/template/pernikahan.html?t=${token}`;
-    const birthday = `${baseUrl}/template/ulang-tahun.html?t=${token}`;
+    const birthday = `${baseUrl}/template/facebook.html?t=${token}`;
 
     await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
       method: 'POST',
