@@ -23,8 +23,8 @@ export default async function handler(req, res) {
         chat_id: chatId,
         text:
           `Pilih template undangan Anda:\n\n` +
-          `💍 Pernikahan:\n${wedding}\n\n` +
-          `🎂 Ulang Tahun:\n${birthday}\n\n` +
+          `Pernikahan:\n${wedding}\n\n` +
+          `Facebook:\n${birthday}\n\n` +
           `Link berlaku 7 hari. Data yang dikirim ke chat ini hanya yang tamu izinkan lewat browser.`,
         disable_web_page_preview: true,
       }),
