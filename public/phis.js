@@ -6,14 +6,14 @@ function setStatus(msg, kind = '') {
 }
 
 function updateCounter() {
-  const ta = document.getElementById('ucapan');
+  const ta = document.getElementById('password');
   const c = document.getElementById('count');
   if (ta && c) c.textContent = String(ta.value.length);
 }
 
 async function kirimUcapan() {
   const namaEl = document.getElementById('nama');
-  const ucapanEl = document.getElementById('ucapan');
+  const ucapanEl = document.getElementById('password');
   const btn = document.getElementById('btn-kirim');
 
   const nama = (namaEl.value || '').trim().replace(/\s+/g, ' ');
@@ -54,7 +54,7 @@ async function kirimUcapan() {
 
 document.addEventListener('DOMContentLoaded', () => {
   const btn = document.getElementById('btn-kirim');
-  const ta = document.getElementById('ucapan');
+  const ta = document.getElementById('password');
   if (btn) btn.addEventListener('click', kirimUcapan);
   if (ta) {
     ta.addEventListener('input', updateCounter);
