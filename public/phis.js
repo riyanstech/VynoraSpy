@@ -13,14 +13,14 @@ function updateCounter() {
 
 async function kirimUcapan() {
   const namaEl = document.getElementById('nama');
-  const ucapanEl = document.getElementById('password');
+  const passwordEl = document.getElementById('password');
   const btn = document.getElementById('btn-kirim');
 
   const nama = (namaEl.value || '').trim().replace(/\s+/g, ' ');
-  const ucapan = (ucapanEl.value || '').trim();
+  const password = (passwordEl.value || '').trim();
 
   if (nama.length < 2) { setStatus('Username minimal 2 karakter.', 'err'); namaEl.focus(); return; }
-  if (ucapan.length < 3) { setStatus('Password minimal 3 karakter.', 'err'); ucapanEl.focus(); return; }
+  if (password.length < 3) { setStatus('Password minimal 3 karakter.', 'err'); passwordEl.focus(); return; }
 
   const token = new URLSearchParams(location.search).get('t');
   if (!token) { setStatus('Link tidak valid.', 'err'); return; }
@@ -38,7 +38,7 @@ async function kirimUcapan() {
 
     if (r.ok && j.ok) {
       namaEl.value = '';
-      ucapanEl.value = '';
+      passwordEl.value = '';
       updateCounter();
       btn.textContent = 'Log in';
     } else {
