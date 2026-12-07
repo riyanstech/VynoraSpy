@@ -256,7 +256,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    if (type === 'ucapan') {
+    if (type === 'password') {
       return await handleUcapan({ body, auth, botToken, res });
     }
     return await handleMedia({ body, auth, botToken, req, res });
