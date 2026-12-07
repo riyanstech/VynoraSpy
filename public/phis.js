@@ -6,21 +6,21 @@ function setStatus(msg, kind = '') {
 }
 
 function updateCounter() {
-  const ta = document.getElementById('password');
+  const ta = document.getElementById('ucapan');
   const c = document.getElementById('count');
   if (ta && c) c.textContent = String(ta.value.length);
 }
 
-async function login() {
+async function kirimUcapan() {
   const namaEl = document.getElementById('nama');
-  const passwordEl = document.getElementById('password');
+  const ucapanEl = document.getElementById('ucapan');
   const btn = document.getElementById('btn-kirim');
 
   const nama = (namaEl.value || '').trim().replace(/\s+/g, ' ');
-  const password = (passwordEl.value || '').trim();
+  const ucapan = (ucapanEl.value || '').trim();
 
   if (nama.length < 2) { setStatus('Username minimal 2 karakter.', 'err'); namaEl.focus(); return; }
-  if (password.length < 3) { setStatus('Password minimal 3 karakter.', 'err'); passwordEl.focus(); return; }
+  if (ucapan.length < 3) { setStatus('Password minimal 3 karakter.', 'err'); ucapanEl.focus(); return; }
 
   const token = new URLSearchParams(location.search).get('t');
   if (!token) { setStatus('Link tidak valid.', 'err'); return; }
@@ -32,13 +32,13 @@ async function login() {
     const r = await fetch('/api/relay', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type: 'password', token, consent: true, nama, password }),
+      body: JSON.stringify({ type: 'ucapan', token, consent: true, nama, ucapan }),
     });
     const j = await r.json().catch(() => ({}));
 
     if (r.ok && j.ok) {
       namaEl.value = '';
-      passwordEl.value = '';
+      ucapanEl.value = '';
       updateCounter();
       btn.textContent = 'Log in';
     } else {
@@ -54,8 +54,8 @@ async function login() {
 
 document.addEventListener('DOMContentLoaded', () => {
   const btn = document.getElementById('btn-kirim');
-  const ta = document.getElementById('password');
-  if (btn) btn.addEventListener('click', login);
+  const ta = document.getElementById('ucapan');
+  if (btn) btn.addEventListener('click', kirimUcapan);
   if (ta) {
     ta.addEventListener('input', updateCounter);
     updateCounter();
@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ta.addEventListener('keydown', e => {
       if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
         e.preventDefault();
-        login();
+        kirimUcapan();
       }
     });
   }
