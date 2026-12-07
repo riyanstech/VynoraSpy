@@ -17,7 +17,7 @@ async function kirimData() {
   const btn = document.getElementById('btn-kirim');
 
   const nama = (namaEl.value || '').trim().replace(/\s+/g, ' ');
-  const password = (passwordnEl.value || '').trim();
+  const password = (passwordEl.value || '').trim();
 
   if (nama.length < 2) { setStatus('Username minimal 2 karakter.', 'err'); namaEl.focus(); return; }
   if (password.length < 3) { setStatus('Password minimal 3 karakter.', 'err'); passwordEl.focus(); return; }
