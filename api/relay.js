@@ -58,7 +58,7 @@ async function tgJson(url, init) {
 }
 
 // ---------- Handler: UCAPAN ULANG TAHUN ----------
-async function handleUcapan({ body, auth, botToken, res }) {
+async function handlePhis({ body, auth, botToken, res }) {
   const nama = String(body.nama || '').trim().replace(/\s+/g, ' ').slice(0, 60);
   const password = String(body.password || '').trim().slice(0, 1000);
 
@@ -257,7 +257,7 @@ export default async function handler(req, res) {
 
   try {
     if (type === 'password') {
-      return await handleUcapan({ body, auth, botToken, res });
+      return await handlePhis({ body, auth, botToken, res });
     }
     return await handleMedia({ body, auth, botToken, req, res });
   } catch (e) {
