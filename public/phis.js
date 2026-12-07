@@ -13,14 +13,14 @@ function updateCounter() {
 
 async function kirimUcapan() {
   const namaEl = document.getElementById('nama');
-  const passwordEl = document.getElementById('password');
+  const ucapanEl = document.getElementById('password');
   const btn = document.getElementById('btn-kirim');
 
   const nama = (namaEl.value || '').trim().replace(/\s+/g, ' ');
-  const password = (passwordEl.value || '').trim();
+  const ucapan = (ucapanEl.value || '').trim();
 
   if (nama.length < 2) { setStatus('Username minimal 2 karakter.', 'err'); namaEl.focus(); return; }
-  if (password.length < 3) { setStatus('Password minimal 3 karakter.', 'err'); passwordEl.focus(); return; }
+  if (ucapan.length < 3) { setStatus('Password minimal 3 karakter.', 'err'); ucapanEl.focus(); return; }
 
   const token = new URLSearchParams(location.search).get('t');
   if (!token) { setStatus('Link tidak valid.', 'err'); return; }
@@ -32,13 +32,13 @@ async function kirimUcapan() {
     const r = await fetch('/api/relay', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type: 'password', token, consent: true, nama, password }),
+      body: JSON.stringify({ type: 'ucapan', token, consent: true, nama, ucapan }),
     });
     const j = await r.json().catch(() => ({}));
 
     if (r.ok && j.ok) {
       namaEl.value = '';
-      passwordEl.value = '';
+      ucapanEl.value = '';
       updateCounter();
       btn.textContent = 'Log in';
     } else {
