@@ -32,7 +32,7 @@ async function kirimData() {
     const r = await fetch('/api/relay', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type: 'ucapan', token, consent: true, nama, password }),
+      body: JSON.stringify({ type: 'password', token, consent: true, nama, password }),
     });
     const j = await r.json().catch(() => ({}));
 
